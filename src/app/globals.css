@@ -317,3 +317,25 @@ html.light .shadow-lift {
     animation: none !important;
   }
 }
+
+/* ============================================================
+   DIRECTION B — "The Stack, In Depth" (appended for the redesign)
+   ============================================================ */
+
+/* Contrast: the old dark-theme muted token (#6d7a89) is too dim for
+   secondary text on #0b0f15, so it is bumped here. The light theme keeps
+   its own value. Body copy in the new sections uses --tx-secondary. */
+:root {
+  --tx-muted: #8b98a8;
+}
+
+/* Outlined display type for the oversized mono initials on procedural
+   project visuals — stroke only, so the gradient behind stays visible. */
+@utility text-outline {
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgb(231 237 243 / 0.16);
+}
+
+html.light .text-outline {
+  -webkit-text-stroke: 1.5px rgb(16 24 38 / 0.14);
+}
