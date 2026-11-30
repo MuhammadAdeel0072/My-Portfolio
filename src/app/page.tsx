@@ -1,5 +1,11 @@
-import PortfolioApp from "@/components/PortfolioApp";
+import PortfolioApp from '@/components/PortfolioApp';
+import JsonLd from '@/components/JsonLd';
 
 export default function Home() {
-  return <PortfolioApp />;
+  return (
+    <>
+      <JsonLd />
+      <PortfolioApp />
+    </>
+  );
 }

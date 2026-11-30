@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Space_Grotesk, Inter, JetBrains_Mono } from "next/font/google";
+import JsonLd from "@/components/JsonLd";
 import "./globals.css";
 
 const displayFont = Space_Grotesk({
@@ -29,15 +30,44 @@ export const metadata: Metadata = {
     "Full Stack Developer",
     "MERN Stack",
     "Java Developer",
+    "React",
+    "Next.js",
+    "Express.js",
+    "MongoDB",
     "Software Engineer",
     "Portfolio",
   ],
   authors: [{ name: "Muhammad Adeel" }],
+  creator: "Muhammad Adeel",
+  // No metadataBase / canonical: no canonical deployment URL exists in
+  // the repo, so none is invented. Until the real domain is known, the
+  // relative OG image below resolves against Next's localhost fallback
+  // (build warning only) — set the real domain when it is known.
+  robots: {
+    index: true,
+    follow: true,
+  },
   openGraph: {
     title: "Muhammad Adeel — Full Stack MERN & Java Developer",
     description:
       "Building modern, scalable, and user-focused applications. Transforming complex problems into elegant, highly usable software products.",
     type: "website",
+    // public/Adeel.png verified on disk: 1254 x 1254 PNG portrait.
+    images: [
+      {
+        url: "/Adeel.png",
+        width: 1254,
+        height: 1254,
+        alt: "Muhammad Adeel",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Muhammad Adeel — Full Stack MERN & Java Developer",
+    description:
+      "Building modern, scalable, and user-focused applications. Transforming complex problems into elegant, highly usable software products.",
+    images: ["/Adeel.png"],
   },
 };
 
@@ -77,6 +107,7 @@ export default function RootLayout({
     <html lang="en" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+        <JsonLd />
       </head>
       <body
         className={`${displayFont.variable} ${bodyFont.variable} ${monoFont.variable} antialiased bg-background text-text font-sans`}
