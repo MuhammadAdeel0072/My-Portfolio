@@ -21,9 +21,14 @@ type SectionProps = {
 };
 
 /**
- * Shared section shell — identical rhythm, heading treatment, anchor offsets
+ * Shared section shell — one rhythm, one heading treatment, anchor offsets
  * and once-only reveal across the portfolio. Every section gets a real h2
  * (the old overline-only <p> pattern is gone) plus a mono overline.
+ *
+ * Rhythm: a single token — py-16 / sm:py-20 / lg:py-24 — replaces the
+ * ad-hoc 200–300px gaps between sections. scroll-mt-28 (7rem) clears the
+ * floating nav (top-4 + ~56px tall) plus 24px, so headings never slide
+ * under it on anchor navigation.
  */
 export default function Section({
   id,
@@ -37,7 +42,7 @@ export default function Section({
     <section
       id={id}
       aria-labelledby={`${id}-heading`}
-      className={`relative scroll-mt-24 py-20 sm:py-24 lg:py-28 ${className}`}
+      className={`relative scroll-mt-28 py-16 sm:py-20 lg:py-24 ${className}`}
     >
       <div className="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8">
         <motion.header
@@ -45,7 +50,7 @@ export default function Section({
           whileInView={{ opacity: 1, y: 0 }}
           viewport={VIEWPORT_ONCE}
           transition={{ duration: 0.6, ease: EASE_BEZIER }}
-          className="mb-12 sm:mb-16"
+          className="mb-10 sm:mb-12"
         >
           <p className="flex items-center gap-3 font-mono text-xs font-medium uppercase tracking-[0.22em] text-accent sm:text-sm">
             <span className="h-px w-8 bg-accent/60" aria-hidden="true" />

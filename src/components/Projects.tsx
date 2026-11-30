@@ -37,6 +37,13 @@ const visualPalette = [
   'from-violet-500/30 via-purple-600/10 to-background',
   'from-cyan-500/25 via-teal-600/10 to-background',
   'from-orange-500/25 via-amber-600/10 to-background',
+  'from-emerald-500/30 via-teal-600/10 to-background',
+  'from-indigo-500/30 via-violet-600/10 to-background',
+  'from-fuchsia-500/25 via-purple-600/10 to-background',
+  'from-blue-500/30 via-sky-600/10 to-background',
+  'from-yellow-500/25 via-amber-600/10 to-background',
+  'from-green-500/25 via-lime-600/10 to-background',
+  'from-slate-500/30 via-zinc-600/10 to-background',
 ];
 
 export function projectVisualGradient(project: Project): string {
@@ -67,19 +74,12 @@ function ProjectVisual({ project }: { project: Project }) {
       />
       <span aria-hidden="true" className="absolute inset-0 bg-grid-faint opacity-70" />
       <span aria-hidden="true" className="absolute inset-0 bg-noise opacity-[0.05]" />
-      {/* Oversized mono initials */}
+      {/* Oversized mono initials — kept clear of the badges above. */}
       <span
         aria-hidden="true"
         className="text-outline absolute -bottom-7 -right-1 select-none font-mono text-[7.5rem] font-bold leading-none"
       >
         {projectInitials(project)}
-      </span>
-      {/* Title as display type inside the visual */}
-      <span
-        aria-hidden="true"
-        className="absolute left-5 top-5 max-w-[85%] font-display text-2xl font-bold leading-tight text-text"
-      >
-        {project.title}
       </span>
       {/* Tech glyphs */}
       <span
@@ -89,6 +89,22 @@ function ProjectVisual({ project }: { project: Project }) {
         {techGlyphs(project.tech)}
       </span>
     </>
+  );
+}
+
+/** Status pill — "In progress" in gold, "Completed" in teal. */
+function StatusPill({ status }: { status: Project['status'] }): React.JSX.Element {
+  const inProgress = status === 'In progress';
+  return (
+    <span
+      className={`rounded-full border px-2.5 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.14em] backdrop-blur-sm ${
+        inProgress
+          ? 'border-accent-secondary/40 bg-black/30 text-accent-secondary'
+          : 'border-white/15 bg-black/30 text-white'
+      }`}
+    >
+      {status}
+    </span>
   );
 }
 
@@ -126,9 +142,14 @@ function ProjectCard({ project, onOpen }: ProjectCardProps) {
           className="absolute inset-0 bg-gradient-to-t from-background via-background/35 to-transparent"
         />
 
-        {/* Category badge */}
+        {/* Category badge (top-left) and status pill (top-right) — the
+            title lives in the card body below, never inside the visual,
+            so no pill can ever clip it. */}
         <span className="absolute left-4 top-4 rounded-full border border-white/15 bg-black/30 px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-white backdrop-blur-sm">
           {project.category}
+        </span>
+        <span className="absolute right-4 top-4">
+          <StatusPill status={project.status} />
         </span>
 
         {/* Hover affordance — desktop only (touch devices have the Details button below) */}
@@ -141,9 +162,16 @@ function ProjectCard({ project, onOpen }: ProjectCardProps) {
 
       {/* ===== Body ===== */}
       <div className="flex flex-1 flex-col p-5 sm:p-6">
-        <h3 className="mb-1 font-display text-lg font-bold leading-snug text-text transition-colors duration-300 group-hover:text-accent sm:text-xl">
-          {project.title}
-        </h3>
+        <div className="mb-1 flex items-start justify-between gap-3">
+          <h3 className="font-display text-lg font-bold leading-snug text-text transition-colors duration-300 group-hover:text-accent sm:text-xl">
+            {project.title}
+          </h3>
+          {project.featured && (
+            <span className="mt-1 shrink-0 rounded-full bg-accent/15 px-2.5 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-accent">
+              Featured
+            </span>
+          )}
+        </div>
         <p className="mb-3 text-xs font-semibold tracking-wide text-accent sm:text-sm">
           {project.subtitle}
         </p>
@@ -215,8 +243,22 @@ function ProjectCard({ project, onOpen }: ProjectCardProps) {
   );
 }
 
+/** Filter groups — derived from each project's category, never a second taxonomy. */
+type ProjectFilter = 'All' | 'Featured' | 'Web' | 'Mobile' | 'Desktop' | 'Algorithms';
+
+const FILTERS: ProjectFilter[] = ['All', 'Featured', 'Web', 'Mobile', 'Desktop', 'Algorithms'];
+
+function filterGroup(project: Project): Exclude<ProjectFilter, 'All' | 'Featured'> {
+  if (project.category.includes('Mobile')) return 'Mobile';
+  if (project.category.includes('Desktop')) return 'Desktop';
+  if (project.category.includes('Algorithms') || project.category.includes('Data Structures'))
+    return 'Algorithms';
+  return 'Web';
+}
+
 export default function Projects() {
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
+  const [activeFilter, setActiveFilter] = useState<ProjectFilter>('All');
 
   const openProject = useCallback((project: Project) => {
     setSelectedProject(project);
@@ -225,6 +267,22 @@ export default function Projects() {
   const closeProject = useCallback(() => {
     setSelectedProject(null);
   }, []);
+
+  // Featured projects first; the filter then narrows the list.
+  const visibleProjects = projects
+    .filter((project) => {
+      if (activeFilter === 'All') return true;
+      if (activeFilter === 'Featured') return project.featured;
+      return filterGroup(project) === activeFilter;
+    })
+    .sort((a, b) => Number(b.featured) - Number(a.featured));
+
+  const countFor = (filter: ProjectFilter): number =>
+    filter === 'All'
+      ? projects.length
+      : filter === 'Featured'
+        ? projects.filter((p) => p.featured).length
+        : projects.filter((p) => filterGroup(p) === filter).length;
 
   return (
     <Section
@@ -235,8 +293,46 @@ export default function Projects() {
           Work that <span className="text-gradient">ships.</span>
         </>
       }
-      subtitle="Eight projects, from full-stack MERN platforms to desktop systems and algorithms — each one built, not mocked up. The visuals are abstract by design: no stock photos, no fake screenshots."
+      subtitle="Fifteen projects, from full-stack MERN platforms to desktop systems and algorithms — each one built, not mocked up. Featured work first; filter the full list below. The visuals are abstract by design: no stock photos, no fake screenshots."
     >
+      {/* ===== Filters ===== */}
+      <div
+        role="group"
+        aria-label="Filter projects"
+        className="mb-8 flex flex-wrap justify-center gap-2.5 sm:mb-10 sm:gap-3"
+      >
+        {FILTERS.map((filter) => {
+          const isActive = activeFilter === filter;
+          return (
+            <button
+              key={filter}
+              type="button"
+              onClick={() => setActiveFilter(filter)}
+              aria-pressed={isActive}
+              className={`relative rounded-full px-5 py-2.5 text-sm font-medium transition-colors duration-300 ${
+                isActive
+                  ? 'text-white'
+                  : 'glass border border-border text-text-secondary hover:border-accent/40 hover:text-accent'
+              }`}
+            >
+              {isActive && (
+                <span
+                  aria-hidden="true"
+                  className="absolute inset-0 rounded-full bg-accent shadow-lg shadow-accent/25"
+                />
+              )}
+              <span className="relative z-10">
+                {filter} <span className="opacity-70">({countFor(filter)})</span>
+              </span>
+            </button>
+          );
+        })}
+      </div>
+
+      <p aria-live="polite" className="mb-6 text-center font-mono text-xs tracking-[0.18em] text-text-secondary">
+        Showing {visibleProjects.length} of {projects.length} projects
+      </p>
+
       <motion.div
         variants={stagger}
         initial="hidden"
@@ -244,7 +340,7 @@ export default function Projects() {
         viewport={VIEWPORT_ONCE}
         className="grid grid-cols-1 gap-6 sm:gap-8 md:grid-cols-2 lg:grid-cols-3"
       >
-        {projects.map(project => (
+        {visibleProjects.map((project) => (
           <ProjectCard key={project.id} project={project} onOpen={openProject} />
         ))}
       </motion.div>

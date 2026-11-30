@@ -12,6 +12,14 @@
  * - Flutter / Dart are "learning" only; DevOps is "currently learning" only.
  * - Project images in the old site are generic Unsplash stock photos, not
  *   screenshots, so no image is described as a screenshot anywhere.
+ * - The 15 projects below are the full verified set from the 2026-11-30
+ *   audit of all 18 MuhammadAdeel0072 repositories: the original 8, plus
+ *   Khareedo, DiceUp, FileFlow, VoiceFlow, StayEase, ForgeFit and TileDesk.
+ *   Excluded: My-Portfolio itself, Mobile-Application (coursework) and
+ *   Prompt-Market (scaffold only). Only InternLink and SmileCare have a
+ *   verified live URL; no other live URL, screenshot, metric or completion
+ *   claim is invented. Khareedo is "In progress" — its README's
+ *   "production-ready" / "guest checkout" claims are NOT repeated here.
  */
 
 export interface Identity {
@@ -63,6 +71,10 @@ export interface Project {
   live: string | null;
   category: string;
   features: string[];
+  /** Honest status — "Completed" or "In progress" only, per the repo audit. */
+  status: 'Completed' | 'In progress';
+  /** Featured projects are shown first and highlighted. */
+  featured: boolean;
 }
 
 export interface SkillCategory {
@@ -199,6 +211,8 @@ export const projects: Project[] = [
     github: 'https://github.com/MuhammadAdeel0072/InternLink',
     live: 'https://internlink.adeelkhan.online/login',
     category: 'MERN · Full Stack',
+    status: 'Completed',
+    featured: true,
     features: [
       'Application tracking and status management',
       'Real-time notifications with Socket.io',
@@ -216,6 +230,8 @@ export const projects: Project[] = [
     github: 'https://github.com/MuhammadAdeel0072/DineXis-MERN',
     live: null,
     category: 'MERN · Full Stack',
+    status: 'Completed',
+    featured: true,
     features: [
       'Real-time order tracking',
       'Mood-based food recommendations',
@@ -233,6 +249,8 @@ export const projects: Project[] = [
     github: 'https://github.com/MuhammadAdeel0072/BISTRO-Landing-Page',
     live: null,
     category: 'React · Tailwind',
+    status: 'Completed',
+    featured: false,
     features: [
       'Responsive design for all devices',
       'Interactive menu showcase',
@@ -250,6 +268,8 @@ export const projects: Project[] = [
     github: 'https://github.com/MuhammadAdeel0072/SmileCare',
     live: 'https://smile-care-ashy.vercel.app',
     category: 'React · CSS',
+    status: 'Completed',
+    featured: false,
     features: [
       'Appointment booking system',
       'Service showcase with details',
@@ -267,6 +287,8 @@ export const projects: Project[] = [
     github: 'https://github.com/MuhammadAdeel0072/ESCAPE-Zombie-Escape-Simulator',
     live: null,
     category: 'Algorithms',
+    status: 'Completed',
+    featured: false,
     features: [
       'Pathfinding algorithms',
       'Game simulation logic',
@@ -285,6 +307,8 @@ export const projects: Project[] = [
       'https://github.com/MuhammadAdeel0072/Smart-Delivery-Route-Optimization-System',
     live: null,
     category: 'Java · Algorithms',
+    status: 'Completed',
+    featured: false,
     features: [
       'Package tracking system',
       'Route optimization',
@@ -302,6 +326,8 @@ export const projects: Project[] = [
     github: 'https://github.com/MuhammadAdeel0072/Bank-Management-System-DSA',
     live: null,
     category: 'C++ · DSA',
+    status: 'Completed',
+    featured: false,
     features: [
       'Account management',
       'Transaction processing',
@@ -319,11 +345,146 @@ export const projects: Project[] = [
     github: 'https://github.com/MuhammadAdeel0072/CARTSY',
     live: null,
     category: 'Java · Swing',
+    status: 'Completed',
+    featured: false,
     features: [
       'Inventory management',
       'User authentication',
       'Shopping cart functionality',
       'Secure checkout process',
+    ],
+  },
+  {
+    id: 9,
+    title: 'Khareedo',
+    subtitle: 'E-Commerce Platform for Pakistan',
+    description:
+      'E-commerce platform for Pakistan with a customer storefront and admin dashboard — product catalog, cart and checkout, coupons, orders, inventory, and admin controls. Cash on Delivery first; online payments stay disabled until a provider is fully verified.',
+    tech: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Prisma', 'Supabase', 'Safepay'],
+    github: 'https://github.com/MuhammadAdeel0072/Khareedo',
+    live: null,
+    category: 'E-Commerce · Full Stack',
+    status: 'In progress',
+    featured: true,
+    features: [
+      'Product catalog, cart and checkout',
+      'Coupons, orders and inventory',
+      'Admin dashboard and controls',
+      'Cash on Delivery first',
+    ],
+  },
+  {
+    id: 10,
+    title: 'DiceUp',
+    subtitle: 'Multiplayer Ludo Gaming Platform',
+    description:
+      'Cross-platform multiplayer Ludo gaming platform with offline gameplay, AI opponents, local multiplayer, real-time online matches, friends, leaderboards, and player profiles.',
+    tech: ['Flutter', 'Dart', 'NestJS', 'PostgreSQL', 'Redis'],
+    github: 'https://github.com/MuhammadAdeel0072/DiceUp',
+    live: null,
+    category: 'Mobile · Game',
+    status: 'In progress',
+    featured: true,
+    features: [
+      'Offline gameplay and AI opponents',
+      'Local multiplayer',
+      'Real-time online matches',
+      'Friends, leaderboards and player profiles',
+    ],
+  },
+  {
+    id: 11,
+    title: 'FileFlow',
+    subtitle: 'Document Conversion Platform',
+    description:
+      'All-in-one document conversion platform for PDF, Word, Excel, PowerPoint, and images — 17 converters, upload-to-download queue with Redis and Celery workers, auth, quotas, and Free/Pro plans.',
+    tech: ['Next.js', 'TypeScript', 'Python', 'FastAPI', 'PostgreSQL', 'Redis', 'Celery', 'Docker'],
+    github: 'https://github.com/MuhammadAdeel0072/FileFlow',
+    live: null,
+    category: 'SaaS · Full Stack',
+    status: 'In progress',
+    featured: true,
+    features: [
+      '17 document converters',
+      'Upload-to-download queue with Redis and Celery',
+      'Authentication and quotas',
+      'Free and Pro plans',
+    ],
+  },
+  {
+    id: 12,
+    title: 'VoiceFlow',
+    subtitle: 'Text-to-Speech & Speech-to-Text Web App',
+    description:
+      'Two-way voice web app that runs entirely in the browser: text-to-speech with voice, rate, pitch, and volume controls, and speech-to-text with live transcription. No accounts, no backend, no paid APIs.',
+    tech: ['HTML5', 'CSS3', 'JavaScript', 'Web Speech API'],
+    github: 'https://github.com/MuhammadAdeel0072/VoiceFlow',
+    live: null,
+    category: 'Web App · AI Tools',
+    status: 'Completed',
+    featured: false,
+    features: [
+      'Text-to-speech with voice, rate, pitch and volume controls',
+      'Speech-to-text with live transcription',
+      'Runs entirely in the browser',
+      'Settings and history stored locally',
+    ],
+  },
+  {
+    id: 13,
+    title: 'StayEase',
+    subtitle: 'Hotel Booking Platform',
+    description:
+      'Full-stack hotel booking and guest experience platform with secure authentication, real-time room availability, booking management, reviews, inquiries, offers, and a complete admin dashboard.',
+    tech: ['Next.js', 'React', 'TypeScript', 'Prisma', 'PostgreSQL'],
+    github: 'https://github.com/MuhammadAdeel0072/StayEase',
+    live: null,
+    category: 'Full-Stack Web App',
+    status: 'In progress',
+    featured: false,
+    features: [
+      'Secure authentication',
+      'Real-time room availability',
+      'Booking management',
+      'Reviews, inquiries, offers and admin dashboard',
+    ],
+  },
+  {
+    id: 14,
+    title: 'ForgeFit',
+    subtitle: 'Gym Website',
+    description:
+      'Modern, responsive gym website with fitness programs, trainers, memberships, schedules, testimonials, and contact sections, including a light/dark theme system.',
+    tech: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS'],
+    github: 'https://github.com/MuhammadAdeel0072/Gym-Site',
+    live: null,
+    category: 'Frontend · Website',
+    status: 'Completed',
+    featured: false,
+    features: [
+      'Fitness programs and trainers',
+      'Memberships and schedules',
+      'Testimonials and contact sections',
+      'Light/dark theme system',
+    ],
+  },
+  {
+    id: 15,
+    title: 'TileDesk',
+    subtitle: 'Tile Factory Operations System',
+    description:
+      'Java Swing desktop application for managing tile factory operations — products, employees, customers, sales, and reports. Database integration is still in progress.',
+    tech: ['Java', 'Java Swing'],
+    github: 'https://github.com/MuhammadAdeel0072/TileDesk-Factory-Operations-System',
+    live: null,
+    category: 'Desktop Application',
+    status: 'In progress',
+    featured: false,
+    features: [
+      'Product management',
+      'Employee and customer management',
+      'Sales and reports',
+      'Database integration in progress',
     ],
   },
 ];

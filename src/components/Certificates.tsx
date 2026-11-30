@@ -294,7 +294,7 @@ export default function Certificates() {
               exit={{ scale: 0.96, y: 12, opacity: 0 }}
               transition={{ duration: 0.3, ease: EASE_BEZIER }}
               onClick={e => e.stopPropagation()}
-              className="relative flex max-h-[92vh] w-full max-w-5xl flex-col overflow-hidden rounded-2xl border border-border bg-background-secondary shadow-2xl"
+              className="relative flex max-h-[90dvh] w-full max-w-5xl flex-col overflow-hidden rounded-2xl border border-border bg-background-secondary shadow-2xl"
             >
               {/* Header */}
               <div className="flex items-center justify-between gap-4 border-b border-border bg-background-secondary p-4 sm:p-5">
@@ -327,8 +327,9 @@ export default function Certificates() {
                 </div>
               </div>
 
-              {/* Content */}
-              <div className="relative min-h-[60vh] flex-1 bg-slate-100 dark:bg-slate-950">
+              {/* Content — capped so the dialog never exceeds the viewport;
+                  the PDF scrolls inside it. */}
+              <div className="relative min-h-[50vh] flex-1 overflow-y-auto bg-slate-100 dark:bg-slate-950">
                 {pdfState === 'checking' && (
                   <div className="absolute inset-0 flex items-center justify-center">
                     <span className="h-8 w-8 animate-spin rounded-full border-2 border-accent/30 border-t-accent motion-reduce:animate-none" />
@@ -338,7 +339,7 @@ export default function Certificates() {
                 {pdfState === 'ready' && (
                   <iframe
                     src={`${selectedCert.file}#toolbar=0&navpanes=0`}
-                    className="h-full min-h-[60vh] w-full border-none"
+                    className="h-full min-h-[50vh] w-full border-none"
                     title={`${selectedCert.title} — ${selectedCert.issuer}`}
                   />
                 )}

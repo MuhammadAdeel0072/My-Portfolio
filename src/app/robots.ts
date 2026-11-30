@@ -1,16 +1,14 @@
 import type { MetadataRoute } from 'next';
 
 /**
- * Robots rules — moved here from public/robots.txt (same allow-all rules,
- * verbatim) so the sitemap reference can be conditional. The static
- * public/robots.txt was removed: a static file in public/ would shadow
- * this generated file.
- *
- * The sitemap is referenced only when NEXT_PUBLIC_SITE_URL is set to the
- * real deployment domain (see sitemap.ts TODO). Until then there is no
- * sitemap URL to advertise.
+ * Robots rules — generated here (the static public/robots.txt was
+ * removed: a static file in public/ would shadow this generated file).
+ * The sitemap is always referenced: the canonical domain is
+ * https://adeelkhan.online/.
  */
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, '');
+const siteUrl = (
+  process.env.NEXT_PUBLIC_SITE_URL ?? 'https://adeelkhan.online'
+).replace(/\/$/, '');
 
 export default function robots(): MetadataRoute.Robots {
   return {
@@ -21,6 +19,6 @@ export default function robots(): MetadataRoute.Robots {
       { userAgent: 'facebookexternalhit', allow: '/' },
       { userAgent: '*', allow: '/' },
     ],
-    ...(siteUrl ? { sitemap: `${siteUrl}/sitemap.xml` } : {}),
+    sitemap: `${siteUrl}/sitemap.xml`,
   };
 }

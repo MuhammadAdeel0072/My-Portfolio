@@ -1,9 +1,9 @@
 'use client';
 
 /**
- * StackScene — Direction B "The Stack, In Depth".
+ * StackScene — Direction B v2, "The Stack, Lit Like a Stage" (Direction A).
  *
- * A cinematic dark R3F scene: four translucent glass layers floating in
+ * Same journey as Direction B — four translucent glass layers floating in
  * space — MongoDB (Data), Express (API), React (Interface), Node.js
  * (Runtime) — threaded by ONE luminous data-flow thread (glowing tube +
  * a single moving pulse; the only particle-like effect in the scene).
@@ -11,36 +11,39 @@
  * learning) and a small 3-step pipeline track (Build → Test → Deploy,
  * "Learning DevOps", the only place the warm gold accent is used).
  *
+ * What changed in v2 (Direction A):
+ * - Lighting is a stage, not a wash: ONE travelling spotlight (key) aims
+ *   at the current layer, a cool teal rim light catches edges from
+ *   behind-left, and a low hemisphere fill keeps nothing pure black.
+ *   The thread pulse brightens the layer it passes (emissive ramp).
+ * - Baked contact cues: dark gradient planes under each slab (fake AO)
+ *   plus a faint floor disc far below, and scene fog for depth.
+ * - Camera: 4 viewpoints (was 6) with overlapped reveals — one
+ *   continuous GSAP-scrubbed timeline, no dead frames between layers.
+ * - Pointer eases the spotlight, not the camera (camera parallax is
+ *   kept tiny so it can never fight the scroll camera).
+ * - FPS-based quality scaling: sustained <45fps drops DPR to 1 and
+ *   parks the pulse.
+ *
  * Procedural geometry only (boxes / planes / tubes / spheres). No GLB,
  * no external textures or models. Fake glass = cheap
  * meshStandardMaterial with low opacity + bright <Edges> outlines
- * (no transmission, no postprocessing, no shadows — fake AO is a dark
- * gradient plane under each layer). ~24 meshes total.
+ * (no transmission, no postprocessing, no live shadow-casting lights).
  *
- * Camera: ONE path driven by page scroll. GSAP ScrollTrigger scrubs a
- * progress value 0 → 1 over the whole window scroll (no trigger element
- * needed — the coordinator's page provides nothing). Progress is mapped
- * onto 6 fixed [position, lookAt] viewpoints with the shared ease
- * [0.22, 1, 0.36, 1] from src/lib/motion.js, damped in useFrame.
- * Pointer movement adds a small lerped parallax (disabled on touch
- * pointers and for reduced motion). No OrbitControls — no free-roam.
+ * Layer data is unified with src/content/portfolio.ts (no local copies).
  *
  * Reduced motion (matchMedia '(prefers-reduced-motion: reduce)'):
  * no ScrollTrigger, no idle bob, no parallax — a single static front
  * view, thread pulse parked mid-curve.
  *
- * Performance: dpr [1, 2], antialias, alpha (transparent canvas over
- * the page background #0b0f15), `frameloop` toggled by the `active`
- * prop (StackHero pauses rendering off-screen / when document.hidden).
+ * Performance: dpr [1, 2] (1 under sustained low fps), antialias, alpha
+ * (transparent canvas over the page background #0b0f15), `frameloop`
+ * toggled by the `active` prop (StackHero pauses rendering off-screen /
+ * when document.hidden).
  *
  * Accessibility: the canvas is decorative — StackHero marks it
  * aria-hidden and carries the whole story as real DOM text. Hovering a
  * layer brightens its edge; clicking any form scrolls to #stack.
- *
- * TODO(unify): the layer/companion data below is local on purpose —
- * src/content/portfolio.ts did not exist when this was written. Unify
- * the labels/roles with portfolio.ts (and StackHero's STACK_STORY)
- * once that file lands, and keep this file importing from it.
  */
 
 import { useEffect, useMemo, useRef, useState } from 'react';
@@ -49,6 +52,7 @@ import { Edges } from '@react-three/drei';
 import * as THREE from 'three';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { stackLayers, flutterLayer, devopsTrack } from '@/content/portfolio';
 
 if (typeof window !== 'undefined') {
   gsap.registerPlugin(ScrollTrigger);
@@ -65,7 +69,8 @@ export const STACK_GOLD = '#e9b872';
 export const STACK_BG = '#0b0f15';
 
 /* ------------------------------------------------------------------ */
-/* Local layer data (see TODO(unify) above)                            */
+/* Layer data — unified with src/content/portfolio.ts (single source). */
+/* Positions are scene-only; names/roles/details come from the content. */
 /* ------------------------------------------------------------------ */
 
 export interface StackLayerDef {
@@ -77,12 +82,27 @@ export interface StackLayerDef {
   position: [number, number, number];
 }
 
-export const STACK_LAYERS: StackLayerDef[] = [
-  { id: 'mongodb', name: 'MongoDB', role: 'Data', detail: 'Document data layer', position: [0, 2.4, 0] },
-  { id: 'express', name: 'Express', role: 'API', detail: 'REST API layer', position: [0.18, 0.8, 0] },
-  { id: 'react', name: 'React', role: 'Interface', detail: 'Interface layer', position: [-0.18, -0.8, 0] },
-  { id: 'nodejs', name: 'Node.js', role: 'Runtime', detail: 'JavaScript runtime', position: [0, -2.4, 0] },
-];
+const LAYER_POSITIONS: Record<StackLayerDef['id'], [number, number, number]> = {
+  mongodb: [0, 2.4, 0],
+  express: [0.18, 0.8, 0],
+  react: [-0.18, -0.8, 0],
+  nodejs: [0, -2.4, 0],
+};
+
+const LAYER_DETAILS: Record<StackLayerDef['id'], string> = {
+  mongodb: 'Document data layer',
+  express: 'REST API layer',
+  react: 'Interface layer',
+  nodejs: 'JavaScript runtime',
+};
+
+export const STACK_LAYERS: StackLayerDef[] = stackLayers.map((layer) => ({
+  id: layer.id as StackLayerDef['id'],
+  name: layer.label,
+  role: layer.role,
+  detail: LAYER_DETAILS[layer.id as StackLayerDef['id']],
+  position: LAYER_POSITIONS[layer.id as StackLayerDef['id']],
+}));
 
 export interface StackCompanionDef {
   id: 'flutter' | 'devops';
@@ -92,15 +112,16 @@ export interface StackCompanionDef {
 }
 
 export const STACK_COMPANIONS: StackCompanionDef[] = [
-  { id: 'flutter', name: 'Flutter', role: 'Mobile', detail: 'Dart · currently learning' },
-  { id: 'devops', name: 'DevOps', role: 'Pipeline', detail: 'Build → Test → Deploy · currently learning' },
+  { id: 'flutter', name: flutterLayer.label, role: 'Mobile', detail: 'Dart · currently learning' },
+  { id: 'devops', name: devopsTrack.label, role: 'Pipeline', detail: 'Build → Test → Deploy · currently learning' },
 ];
 
 export const DEVOPS_STEPS = ['Build', 'Test', 'Deploy'] as const;
 
 /* ------------------------------------------------------------------ */
-/* Camera viewpoints — [position, lookAt] pairs, in journey order:     */
-/* overview → MongoDB → Express → React → Node.js → Flutter + DevOps   */
+/* Camera viewpoints — 4 stops (was 6): overview → Data/API →         */
+/* Interface/Runtime → Flutter + DevOps coda. Longer dwell per stop,  */
+/* reveals overlap arrivals so the eye never hits a dead frame.        */
 /* ------------------------------------------------------------------ */
 
 export interface CameraViewpoint {
@@ -110,11 +131,9 @@ export interface CameraViewpoint {
 
 export const CAMERA_VIEWPOINTS: CameraViewpoint[] = [
   { position: [0, 0.1, 12], lookAt: [0, -0.5, 0] }, // 0 — full-stack overview
-  { position: [2.4, 3.6, 6.4], lookAt: [0, 2.4, 0] }, // 1 — MongoDB
-  { position: [-2.6, 1.9, 6.2], lookAt: [0, 0.8, 0] }, // 2 — Express
-  { position: [2.6, 0.3, 6.2], lookAt: [0, -0.8, 0] }, // 3 — React
-  { position: [-2.4, -1.3, 6.4], lookAt: [0, -2.4, 0] }, // 4 — Node.js
-  { position: [3.6, -2.4, 7.6], lookAt: [1.0, -3.2, 0] }, // 5 — Flutter + DevOps
+  { position: [2.2, 2.2, 6.6], lookAt: [0, 1.6, 0] }, // 1 — Data / API
+  { position: [-2.4, -0.6, 6.6], lookAt: [0, -1.6, 0] }, // 2 — Interface / Runtime
+  { position: [3.4, -2.6, 7.8], lookAt: [1.0, -3.2, 0] }, // 3 — Flutter + DevOps coda
 ];
 
 /* ------------------------------------------------------------------ */
@@ -184,8 +203,25 @@ interface InteractiveProps {
   onSelect: () => void;
 }
 
-function GlassLayer({ id, position, hovered, onHover, onSelect }: StackLayerDef & InteractiveProps): React.JSX.Element {
+function GlassLayer({
+  id,
+  position,
+  hovered,
+  onHover,
+  onSelect,
+  progressRef,
+  layerIndex,
+}: StackLayerDef & InteractiveProps & { progressRef: { current: number }; layerIndex: number }): React.JSX.Element {
   const isHovered = hovered === id;
+  const materialRef = useRef<THREE.MeshStandardMaterial>(null);
+  // The thread pulse brightens the layer it passes: emissive ramps with
+  // proximity of the scroll progress to this layer's stop (0..3).
+  useFrame(() => {
+    const mat = materialRef.current;
+    if (!mat) return;
+    const proximity = Math.max(0, 1 - Math.abs(progressRef.current * 3 - layerIndex));
+    mat.emissiveIntensity = isHovered ? 0.55 : 0.22 + 0.45 * proximity;
+  });
   return (
     <group position={position}>
       <mesh
@@ -205,13 +241,14 @@ function GlassLayer({ id, position, hovered, onHover, onSelect }: StackLayerDef 
       >
         <boxGeometry args={SLAB_SIZE} />
         <meshStandardMaterial
+          ref={materialRef}
           color="#0e2a28"
           transparent
           opacity={isHovered ? 0.3 : 0.17}
           roughness={0.15}
           metalness={0.1}
           emissive="#0f766e"
-          emissiveIntensity={isHovered ? 0.55 : 0.22}
+          emissiveIntensity={0.22}
           depthWrite={false}
         />
         <Edges scale={1.02} threshold={15} color={isHovered ? STACK_ACCENT_HOVER : STACK_ACCENT} />
@@ -328,9 +365,10 @@ function DevOpsTrack({ hovered, onHover, onSelect }: InteractiveProps): React.JS
 interface ThreadProps {
   progressRef: { current: number };
   reducedMotion: boolean;
+  lowFps?: boolean;
 }
 
-function DataThread({ progressRef, reducedMotion }: ThreadProps): React.JSX.Element {
+function DataThread({ progressRef, reducedMotion, lowFps = false }: ThreadProps): React.JSX.Element {
   const curve = useMemo(
     () => new THREE.CatmullRomCurve3(THREAD_POINTS.map((p) => new THREE.Vector3(...p)), false, 'catmullrom', 0.35),
     [],
@@ -349,10 +387,10 @@ function DataThread({ progressRef, reducedMotion }: ThreadProps): React.JSX.Elem
     const mesh = pulse.current;
     if (!mesh) return;
     // The pulse rides the scroll: ~85% of the journey follows the page,
-    // with a slow idle drift on top. Reduced motion: parked mid-curve.
-    const t = reducedMotion ? 0.5 : (progressRef.current * 0.85 + clock.elapsedTime * 0.012) % 1;
+    // with a slow idle drift on top. Reduced motion / low fps: parked mid-curve.
+    const t = reducedMotion || lowFps ? 0.5 : (progressRef.current * 0.85 + clock.elapsedTime * 0.012) % 1;
     mesh.position.copy(curve.getPointAt(t));
-    mesh.scale.setScalar(reducedMotion ? 1 : 1 + Math.sin(clock.elapsedTime * 3) * 0.15);
+    mesh.scale.setScalar(reducedMotion || lowFps ? 1 : 1 + Math.sin(clock.elapsedTime * 3) * 0.15);
   });
 
   return (
@@ -383,15 +421,16 @@ interface CameraRigProps {
   progressRef: { current: number };
   reducedMotion: boolean;
   enableParallax: boolean;
+  pointerRef: { current: { x: number; y: number } };
 }
 
-function CameraRig({ progressRef, reducedMotion, enableParallax }: CameraRigProps): null {
+function CameraRig({ progressRef, reducedMotion, enableParallax, pointerRef }: CameraRigProps): null {
   const camera = useThree((s) => s.camera);
   const size = useThree((s) => s.size);
   const lookCurrent = useRef(new THREE.Vector3(0, -0.5, 0));
   const targetPos = useRef(new THREE.Vector3(0, 0.1, 12));
   const targetLook = useRef(new THREE.Vector3(0, -0.5, 0));
-  const pointer = useRef({ x: 0, y: 0 });
+  const pointer = pointerRef;
 
   useEffect(() => {
     if (!enableParallax) return;
@@ -401,7 +440,7 @@ function CameraRig({ progressRef, reducedMotion, enableParallax }: CameraRigProp
     };
     window.addEventListener('pointermove', onMove, { passive: true });
     return () => window.removeEventListener('pointermove', onMove);
-  }, [enableParallax]);
+  }, [enableParallax, pointer]);
 
   useEffect(() => {
     if (reducedMotion) {
@@ -456,12 +495,99 @@ function CameraRig({ progressRef, reducedMotion, enableParallax }: CameraRigProp
     camera.position.lerp(targetPos.current, k);
     lookCurrent.current.lerp(targetLook.current, k);
     camera.lookAt(lookCurrent.current);
+    // Pointer moves the spotlight (see StageSpotlight), not the camera:
+    // only a whisper of camera parallax remains, so it can never fight
+    // the scroll camera.
     if (enableParallax && !reducedMotion) {
-      camera.rotateY(pointer.current.x * 0.035);
-      camera.rotateX(-pointer.current.y * 0.02);
+      camera.rotateY(pointer.current.x * 0.012);
+      camera.rotateX(-pointer.current.y * 0.008);
     }
   });
 
+  return null;
+}
+
+/**
+ * StageSpotlight — the one travelling key light. It aims at the layer
+ * the scroll progress is currently on, and eases sideways with the
+ * pointer (the follow-spot). No live shadow-casting lights anywhere.
+ */
+function StageSpotlight({
+  progressRef,
+  pointerRef,
+  reducedMotion,
+}: {
+  progressRef: { current: number };
+  pointerRef: { current: { x: number; y: number } };
+  reducedMotion: boolean;
+}): React.JSX.Element {
+  const lightRef = useRef<THREE.SpotLight>(null);
+  const targetRef = useRef<THREE.Object3D>(null);
+  const layerYs = [2.4, 0.8, -0.8, -2.4];
+
+  useFrame(() => {
+    const light = lightRef.current;
+    const target = targetRef.current;
+    if (!light || !target) return;
+    const p = THREE.MathUtils.clamp(progressRef.current, 0, 1) * 3;
+    const i = Math.min(Math.floor(p), 2);
+    const local = p - i;
+    const y = THREE.MathUtils.lerp(layerYs[i], layerYs[i + 1], local);
+    const px = reducedMotion ? 0 : pointerRef.current.x;
+    const py = reducedMotion ? 0 : pointerRef.current.y;
+    light.position.set(2.5 + px * 1.4, y + 3.6 + py * 0.6, 7);
+    target.position.set(px * 0.7, y, 0);
+    target.updateMatrixWorld();
+    light.target = target;
+  });
+
+  return (
+    <>
+      <spotLight
+        ref={lightRef}
+        angle={0.55}
+        penumbra={0.9}
+        intensity={220}
+        distance={32}
+        decay={1.1}
+        color="#e8fff9"
+      />
+      <object3D ref={targetRef} />
+    </>
+  );
+}
+
+/** FPS-based quality scaling: sustained <45fps drops DPR to 1 and parks the pulse. */
+function FpsScaler({ onLowFps }: { onLowFps: (low: boolean) => void }): null {
+  const acc = useRef({ frames: 0, time: 0, low: false, lowSince: 0, highSince: 0 });
+  useFrame((_, delta) => {
+    const a = acc.current;
+    a.frames += 1;
+    a.time += delta;
+    if (a.time < 1) return;
+    const fps = a.frames / a.time;
+    a.frames = 0;
+    a.time = 0;
+    const now = performance.now();
+    if (fps < 45) {
+      if (!a.lowSince) a.lowSince = now;
+      a.highSince = 0;
+      if (!a.low && now - a.lowSince > 2000) {
+        a.low = true;
+        onLowFps(true);
+      }
+    } else if (fps > 55) {
+      if (!a.highSince) a.highSince = now;
+      a.lowSince = 0;
+      if (a.low && now - a.highSince > 2000) {
+        a.low = false;
+        onLowFps(false);
+      }
+    } else {
+      a.lowSince = 0;
+      a.highSince = 0;
+    }
+  });
   return null;
 }
 
@@ -509,7 +635,9 @@ export default function StackScene({
     () => typeof window !== 'undefined' && window.matchMedia('(pointer: coarse)').matches,
   );
   const [hovered, setHovered] = useState<string | null>(null);
+  const [lowFps, setLowFps] = useState(false);
   const progressRef = useRef(0);
+  const pointerRef = useRef({ x: 0, y: 0 });
 
   // Live detection only when the caller did not pin a value; the effects
   // below only subscribe to changes (no synchronous setState in effect).
@@ -539,7 +667,7 @@ export default function StackScene({
 
   return (
     <Canvas
-      dpr={[1, 2]}
+      dpr={[1, lowFps ? 1 : 2]}
       frameloop={active ? 'always' : 'never'}
       flat
       gl={{ antialias: true, alpha: true, powerPreference: 'high-performance' }}
@@ -552,21 +680,45 @@ export default function StackScene({
       className={className}
       style={{ background: 'transparent' }}
     >
-      <ambientLight intensity={0.75} />
-      <directionalLight position={[5, 7, 6]} intensity={1.3} />
-      <pointLight position={[-5, 3, 4]} intensity={14} color={STACK_ACCENT} />
+      {/* Stage lighting: one travelling key spot + cool teal rim + low fill.
+          No live shadow-casting lights; contact cues are baked planes. */}
+      <fog attach="fog" args={['#0b0f15', 13, 28]} />
+      <ambientLight intensity={0.18} />
+      <hemisphereLight args={['#1a2e2b', '#0b0f15', 0.35]} />
+      <directionalLight position={[-6, 4, -5]} intensity={1.1} color={STACK_ACCENT} />
       <pointLight position={[4, -3, 3]} intensity={8} color={STACK_GOLD} />
+      <StageSpotlight progressRef={progressRef} pointerRef={pointerRef} reducedMotion={reducedMotion} />
+      <FpsScaler onLowFps={setLowFps} />
 
       <SceneGroup reducedMotion={reducedMotion}>
-        {STACK_LAYERS.map((def) => (
-          <GlassLayer key={def.id} {...def} hovered={hovered} onHover={setHovered} onSelect={scrollToStack} />
+        {STACK_LAYERS.map((def, index) => (
+          <GlassLayer
+            key={def.id}
+            {...def}
+            hovered={hovered}
+            onHover={setHovered}
+            onSelect={scrollToStack}
+            progressRef={progressRef}
+            layerIndex={index}
+          />
         ))}
         <PhoneSlab hovered={hovered} onHover={setHovered} onSelect={scrollToStack} />
         <DevOpsTrack hovered={hovered} onHover={setHovered} onSelect={scrollToStack} />
-        <DataThread progressRef={progressRef} reducedMotion={reducedMotion} />
+        <DataThread progressRef={progressRef} reducedMotion={reducedMotion} lowFps={lowFps} />
+        {/* Floor cue — a faint disc far below the stack, so the layers
+            read as objects in space rather than cards on a void. */}
+        <mesh position={[0, -5.4, 0]} rotation={[-Math.PI / 2, 0, 0]}>
+          <circleGeometry args={[5.5, 48]} />
+          <meshBasicMaterial color="#0d1a18" transparent opacity={0.55} depthWrite={false} />
+        </mesh>
       </SceneGroup>
 
-      <CameraRig progressRef={progressRef} reducedMotion={reducedMotion} enableParallax={enableParallax} />
+      <CameraRig
+        progressRef={progressRef}
+        reducedMotion={reducedMotion}
+        enableParallax={enableParallax}
+        pointerRef={pointerRef}
+      />
     </Canvas>
   );
 }

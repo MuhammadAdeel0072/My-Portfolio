@@ -21,9 +21,10 @@ export const metadata: Metadata = {
 
 /**
  * Print-friendly résumé page. Every fact comes from src/content/portfolio.ts
- * (which is itself verbatim from the existing site components). Nothing is
- * invented: one internship, two education entries, eight projects, and the
- * learning items are labelled "Currently learning".
+ * (which is itself verbatim from the existing site components, plus the
+ * 15-project audit of 2026-11-30). Nothing is invented: one internship,
+ * two education entries, fifteen projects, and the learning items are
+ * labelled "Currently learning".
  *
  * Printing: the toolbar is hidden on print and the sheet renders on a
  * plain white background with dark text.
@@ -154,6 +155,8 @@ export default function ResumePage() {
                   <span className="font-medium text-neutral-600">
                     {' — '}
                     {project.subtitle}
+                    {' · '}
+                    {project.status}
                   </span>
                 </h3>
                 <p className="mt-1 leading-relaxed text-neutral-700">

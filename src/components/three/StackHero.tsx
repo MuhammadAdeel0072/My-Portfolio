@@ -25,33 +25,34 @@
  * or the tab is hidden (visibilitychange) — passed to StackScene as
  * the `active` prop, which toggles the R3F frameloop.
  *
- * Usage (coordinator): drop <StackHero /> wherever the hero 3D scene
- * belongs. Sizing: pass className to position/size it
+ * Usage: drop <StackHero /> wherever the hero 3D scene belongs.
+ * Sizing: pass className to position/size it
  * (e.g. className="absolute inset-0"); with no className it renders as
  * a 560px (640px on md+) full-width block. It needs nothing else from
  * the page — scroll is wired to window scroll inside StackScene.
  *
- * TODO(unify): STACK_STORY below mirrors the layer data in
- * StackScene.tsx. Unify both with src/content/portfolio.ts once it
- * lands (see the TODO there).
+ * Layer data is unified with src/content/portfolio.ts (single source).
  */
 
 import { Component, useEffect, useRef, useState } from 'react';
 import type { ComponentType, ReactNode } from 'react';
 import type { StackSceneProps } from './StackScene';
+import { stackLayers, flutterLayer, devopsTrack } from '@/content/portfolio';
 
 export interface StackHeroProps {
   className?: string;
 }
 
-/** DOM story — mirrors the 3D forms (see TODO(unify) above). */
+/** DOM story — unified with src/content/portfolio.ts (single source). */
 export const STACK_STORY: Array<{ id: string; name: string; role: string; detail: string }> = [
-  { id: 'mongodb', name: 'MongoDB', role: 'Data', detail: 'Document data layer' },
-  { id: 'express', name: 'Express', role: 'API', detail: 'REST API layer' },
-  { id: 'react', name: 'React', role: 'Interface', detail: 'Interface layer' },
-  { id: 'nodejs', name: 'Node.js', role: 'Runtime', detail: 'JavaScript runtime' },
-  { id: 'flutter', name: 'Flutter', role: 'Mobile', detail: 'Dart · currently learning' },
-  { id: 'devops', name: 'DevOps', role: 'Pipeline', detail: 'Build → Test → Deploy · currently learning' },
+  ...stackLayers.map((layer) => ({
+    id: layer.id,
+    name: layer.label,
+    role: layer.role,
+    detail: layer.blurb,
+  })),
+  { id: 'flutter', name: flutterLayer.label, role: 'Mobile', detail: 'Dart · currently learning' },
+  { id: 'devops', name: devopsTrack.label, role: 'Pipeline', detail: 'Build → Test → Deploy · currently learning' },
 ];
 
 const SCENE_ARIA_LABEL =

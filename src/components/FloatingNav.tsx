@@ -29,7 +29,7 @@ export const scrollToSection = (to: string) => {
   scroller.scrollTo(to, {
     smooth: true,
     duration: 650,
-    offset: -88,
+    offset: -112,
   });
 };
 

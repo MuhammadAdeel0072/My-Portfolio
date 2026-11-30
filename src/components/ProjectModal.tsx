@@ -152,6 +152,10 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
                   {project.title}
                 </h2>
                 <p className="text-sm text-accent sm:text-base">{project.subtitle}</p>
+                <p className="mt-2 font-mono text-xs tracking-[0.14em] text-text-secondary">
+                  Status: {project.status}
+                  {project.live ? ' · Live demo available' : ' · No live demo'}
+                </p>
               </div>
             </div>
 

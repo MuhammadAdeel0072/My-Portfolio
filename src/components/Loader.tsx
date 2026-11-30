@@ -84,8 +84,12 @@ export default function Loader({ onComplete }: LoaderProps) {
     <AnimatePresence>
       {!isComplete && (
         <motion.div
-          initial={{ opacity: 1 }}
-          exit={{ opacity: 0, transition: { duration: 0.55, ease: EASE_BEZIER } }}
+          initial={{ opacity: 1, y: 0 }}
+          /* Curtain exit (not an opacity fade): the loader slides up as
+             one solid panel, so the hero is never visible *through* it
+             while its text is still on screen. The hero intro only
+             starts after this exit, via onComplete. */
+          exit={{ y: '-100%', transition: { duration: 0.55, ease: EASE_BEZIER } }}
           className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-background"
           role="status"
           aria-label="Loading portfolio"
