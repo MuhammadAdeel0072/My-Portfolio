@@ -116,9 +116,16 @@ html.light {
     text-rendering: optimizeLegibility;
   }
 
-  /* Sticky-nav-safe anchor targets */
+  /* Sticky-nav-safe anchor targets: 7rem clears the floating nav
+     (top-4 + ~56px) plus 24px — headings never slide under it. */
   [id] {
-    scroll-margin-top: 6rem;
+    scroll-margin-top: 7rem;
+  }
+
+  /* Single section-rhythm token (see Section.tsx): vertical padding is
+     py-16 / sm:py-20 / lg:py-24 everywhere — no ad-hoc 200–300px gaps. */
+  :root {
+    --section-rhythm: clamp(4rem, 9vw, 6rem);
   }
 
   ::selection {

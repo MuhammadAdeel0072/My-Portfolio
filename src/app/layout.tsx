@@ -22,6 +22,10 @@ const monoFont = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL('https://adeelkhan.online'),
+  alternates: {
+    canonical: 'https://adeelkhan.online/',
+  },
   title: "Muhammad Adeel — Full Stack MERN & Java Developer",
   description:
     "Portfolio of Muhammad Adeel, a Software Engineer building modern, scalable, and user-focused applications with the MERN stack and Java.",
@@ -39,15 +43,12 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: "Muhammad Adeel" }],
   creator: "Muhammad Adeel",
-  // No metadataBase / canonical: no canonical deployment URL exists in
-  // the repo, so none is invented. Until the real domain is known, the
-  // relative OG image below resolves against Next's localhost fallback
-  // (build warning only) — set the real domain when it is known.
   robots: {
     index: true,
     follow: true,
   },
   openGraph: {
+    url: 'https://adeelkhan.online/',
     title: "Muhammad Adeel — Full Stack MERN & Java Developer",
     description:
       "Building modern, scalable, and user-focused applications. Transforming complex problems into elegant, highly usable software products.",
