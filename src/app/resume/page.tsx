@@ -21,9 +21,8 @@ export const metadata: Metadata = {
 
 /**
  * Print-friendly résumé page. Every fact comes from src/content/portfolio.ts
- * (which is itself verbatim from the existing site components, plus the
- * 15-project audit of 2026-11-30). Nothing is invented: one internship,
- * two education entries, fifteen projects, and the learning items are
+ * and nothing is invented: one internship,
+ * two education entries, every listed project, and the learning items are
  * labelled "Currently learning".
  *
  * Printing: the toolbar is hidden on print and the sheet renders on a
@@ -31,12 +30,12 @@ export const metadata: Metadata = {
  */
 export default function ResumePage() {
   return (
-    <main className="min-h-screen bg-neutral-950 px-4 py-8 text-neutral-900 sm:px-6 print:bg-white print:px-0 print:py-0">
+    <main className="min-h-screen bg-[#0a1317] px-4 py-8 text-neutral-900 sm:px-6 print:bg-white print:px-0 print:py-0">
       {/* Toolbar — screen only */}
       <div className="mx-auto mb-6 flex max-w-3xl flex-wrap items-center justify-between gap-3 print:hidden">
         <Link
           href="/"
-          className="rounded-lg border border-neutral-700 px-4 py-2 text-sm font-medium text-neutral-200 transition-colors hover:border-emerald-400 hover:text-emerald-400"
+          className="rounded-xl border border-white/40 px-4 py-2 text-sm font-medium text-neutral-200 transition-colors hover:border-[#7ce0c3] hover:text-[#7ce0c3]"
         >
           ← Back to portfolio
         </Link>
@@ -49,22 +48,22 @@ export default function ResumePage() {
           <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">
             {identity.name}
           </h1>
-          <p className="mt-1 text-lg font-medium text-emerald-700">{identity.role}</p>
+          <p className="mt-1 text-lg font-medium text-[#0a6453]">{identity.role}</p>
           <p className="mt-3 leading-relaxed text-neutral-600">{identity.tagline}</p>
-          <p className="mt-3 text-sm font-medium text-emerald-700">
+          <p className="mt-3 text-sm font-medium text-[#0a6453]">
             {identity.availability}
           </p>
           <address className="mt-4 text-sm not-italic leading-relaxed text-neutral-700">
-            <a className="text-emerald-700 underline" href={`mailto:${identity.email}`}>
+            <a className="text-[#0a6453] underline" href={`mailto:${identity.email}`}>
               {identity.email}
             </a>
             {' · '}
-            <a className="text-emerald-700 underline" href={`tel:${identity.phone.replace(/\s/g, '')}`}>
+            <a className="text-[#0a6453] underline" href={`tel:${identity.phone.replace(/\s/g, '')}`}>
               {identity.phone}
             </a>
             {' · '}
             <a
-              className="text-emerald-700 underline"
+              className="text-[#0a6453] underline"
               href={identity.whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
@@ -73,7 +72,7 @@ export default function ResumePage() {
             </a>
             {' · '}
             <a
-              className="text-emerald-700 underline"
+              className="text-[#0a6453] underline"
               href={identity.linkedinUrl}
               target="_blank"
               rel="noopener noreferrer"
@@ -82,7 +81,7 @@ export default function ResumePage() {
             </a>
             {' · '}
             <a
-              className="text-emerald-700 underline"
+              className="text-[#0a6453] underline"
               href={identity.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
@@ -168,7 +167,7 @@ export default function ResumePage() {
                 </p>
                 <p className="mt-1 text-sm">
                   <a
-                    className="text-emerald-700 underline"
+                    className="text-[#0a6453] underline"
                     href={project.github}
                     target="_blank"
                     rel="noopener noreferrer"
@@ -179,7 +178,7 @@ export default function ResumePage() {
                     <>
                       {' · '}
                       <a
-                        className="text-emerald-700 underline"
+                        className="text-[#0a6453] underline"
                         href={project.live}
                         target="_blank"
                         rel="noopener noreferrer"

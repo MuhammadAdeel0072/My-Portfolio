@@ -1,66 +1,49 @@
-'use client';
-
-import { useState, useEffect } from 'react';
-import { MotionConfig } from 'framer-motion';
-import { ThemeProvider } from '../context/ThemeContext';
-import Loader from './Loader';
+import Providers from './Providers';
+import Intro from './Intro';
 import FloatingNav from './FloatingNav';
+import JourneyStage from './three/JourneyStage';
 import Hero from './Hero';
 import About from './About';
-import StackJourney from './StackJourney';
-import Experience from './Experience';
-import Education from './Education';
+import Build from './Build';
 import Projects from './Projects';
 import Skills from './Skills';
-import Achievements from './Achievements';
+import Experience from './Experience';
 import Certificates from './Certificates';
 import Contact from './Contact';
 import Footer from './Footer';
+import { showcases } from '@/content/portfolio';
 
+/** Page composition. Sections are server-rendered unless they need state. */
 export default function PortfolioApp() {
-  const [introDone, setIntroDone] = useState(false);
-
-  // Prevent scrolling behind the loader, then release control
-  useEffect(() => {
-    if (introDone) return;
-    const { overflow } = document.body.style;
-    document.body.style.overflow = 'hidden';
-    return () => {
-      document.body.style.overflow = overflow;
-    };
-  }, [introDone]);
-
   return (
-    <ThemeProvider>
-      <MotionConfig reducedMotion="user">
-        <Loader onComplete={() => setIntroDone(true)} />
-
-        {/* Skip link — first focusable element on the page */}
-        <a
-          href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[110] focus:rounded-lg focus:bg-accent focus:px-4 focus:py-2 focus:font-semibold focus:text-[#04211c] focus:outline-none"
-        >
-          Skip to main content
-        </a>
-
-        <FloatingNav />
-
-        <div className="flex min-h-screen flex-col">
-          <main id="main-content" className="flex-1">
-            <Hero introDone={introDone} />
+    <Providers>
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[110] focus:rounded-full focus:bg-accent focus:px-5 focus:py-2.5 focus:font-semibold focus:text-on-accent"
+      >
+        Skip to main content
+      </a>
+      <Intro />
+      <FloatingNav />
+      <main id="main-content" tabIndex={-1} className="overflow-x-clip outline-none">
+        {/* One 3D stage stays in view behind the first three chapters. */}
+        <div className="relative">
+          <div className="pointer-events-none absolute inset-0">
+            <JourneyStage phoneScreen={showcases[0].screens[0].src} />
+          </div>
+          <div className="relative">
+            <Hero />
             <About />
-            <StackJourney />
-            <Experience />
-            <Education />
-            <Projects />
-            <Skills />
-            <Achievements />
-            <Certificates />
-            <Contact />
-          </main>
-          <Footer />
+            <Build />
+          </div>
         </div>
-      </MotionConfig>
-    </ThemeProvider>
+        <Projects />
+        <Skills />
+        <Experience />
+        <Certificates />
+        <Contact />
+      </main>
+      <Footer />
+    </Providers>
   );
 }

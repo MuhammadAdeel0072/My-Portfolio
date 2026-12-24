@@ -1,11 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
-  <defs>
-    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#5eead4"/>
-      <stop offset="1" stop-color="#2dd4bf"/>
-    </linearGradient>
-  </defs>
-  <rect width="64" height="64" rx="14" fill="#0b0f15"/>
-  <rect x="1" y="1" width="62" height="62" rx="13" fill="none" stroke="#2dd4bf" stroke-opacity="0.4" stroke-width="1.5"/>
-  <text x="32" y="42" text-anchor="middle" font-family="'Space Grotesk', system-ui, sans-serif" font-size="26" font-weight="700" fill="url(#g)">MA</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="16" fill="#0a1317"/>
+  <g transform="translate(5.6 23) scale(.4)" fill="#7ce0c3">
+    <path d="M8 6H48Q56 6 55 14L52.5 30Q51 38 43 38H18Q9 38 7 30L3 13Q2 6 8 6Z"/>
+    <path d="M8 6H48Q56 6 55 14L52.5 30Q51 38 43 38H18Q9 38 7 30L3 13Q2 6 8 6Z" transform="matrix(-1 0 0 1 132 0)"/>
+    <path d="M44 1.5H88V4.5H44ZM54 11Q66 6 78 11V14.5Q66 10 54 14.5Z"/>
+  </g>
 </svg>

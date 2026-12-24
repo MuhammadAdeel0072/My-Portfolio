@@ -1,106 +1,38 @@
-'use client';
+import Image from 'next/image';
+import Heading from './Heading';
+import Reveal from './Reveal';
+import { aboutParagraphs, aboutStatement, identity } from '@/content/portfolio';
 
-import Section from './Section';
-import { motion } from 'framer-motion';
-import type { Variants } from 'framer-motion';
-import type { ReactNode } from 'react';
-import { FiCode, FiTerminal, FiTrendingUp } from 'react-icons/fi';
-import { aboutStatement, aboutParagraphs, aboutHighlights } from '@/content/portfolio';
-import { EASE, VIEWPORT } from '../lib/motion';
-
-/** EASE from lib/motion.js, narrowed to the cubic-bezier tuple framer-motion types expect. */
-const EASE_BEZIER = EASE as [number, number, number, number];
-/** VIEWPORT from lib/motion.js, narrowed so `margin` satisfies framer-motion's MarginType. */
-const VIEWPORT_ONCE = VIEWPORT as { once: true; margin: '-72px' };
-
-const fadeUp: Variants = {
-  hidden: { opacity: 0, y: 22 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.65, ease: EASE_BEZIER } },
-};
-
-const stagger: Variants = {
-  hidden: { opacity: 0 },
-  visible: { opacity: 1, transition: { staggerChildren: 0.12, delayChildren: 0.05 } },
-};
-
-// Icons are presentation; the highlight content comes from portfolio.ts.
-const highlightIcons: Record<string, ReactNode> = {
-  'MERN Stack': <FiCode className="h-5 w-5" aria-hidden="true" />,
-  'Java Desktop': <FiTerminal className="h-5 w-5" aria-hidden="true" />,
-  'Continuous Learning': <FiTrendingUp className="h-5 w-5" aria-hidden="true" />,
-};
-
+/** The avatar stands to the left on wide screens, so the copy keeps to the right half. */
 export default function About() {
   return (
-    <Section id="about" overline="About" heading={aboutStatement}>
-      <div className="grid gap-12 lg:grid-cols-[1.15fr_1fr] lg:gap-16 xl:gap-20">
-        {/* ===== Left: statement ===== */}
-        <motion.div
-          variants={stagger}
-          initial="hidden"
-          whileInView="visible"
-          viewport={VIEWPORT_ONCE}
-        >
-          <motion.div variants={fadeUp} className="space-y-5 sm:space-y-6">
-            {aboutParagraphs.map(paragraph => (
-              <p
-                key={paragraph.slice(0, 24)}
-                className="text-base leading-relaxed text-text-secondary sm:text-lg"
-              >
-                {paragraph}
-              </p>
-            ))}
-          </motion.div>
-        </motion.div>
-
-        {/* ===== Right: capability cards ===== */}
-        <motion.ul
-          variants={stagger}
-          initial="hidden"
-          whileInView="visible"
-          viewport={VIEWPORT_ONCE}
-          aria-label="Focus areas"
-          className="flex flex-col gap-4"
-        >
-          {aboutHighlights.map(item => (
-            <motion.li
-              key={item.number}
-              variants={fadeUp}
-              whileHover={{ y: -4, transition: { duration: 0.25, ease: EASE_BEZIER } }}
-              className="glass-card group relative overflow-hidden rounded-2xl p-5 sm:p-6"
-            >
-              {/* Ghost numeral */}
-              <span
-                aria-hidden="true"
-                className="pointer-events-none absolute -right-1 -top-3 select-none font-display text-6xl font-bold text-text/[0.045] transition-colors duration-500 group-hover:text-accent/10 sm:text-7xl"
-              >
-                {item.number}
-              </span>
-
-              <div className="relative flex items-start gap-4">
-                <span
-                  aria-hidden="true"
-                  className="glass flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-accent transition-transform duration-300 group-hover:scale-105"
-                >
-                  {highlightIcons[item.title]}
-                </span>
-                <div className="min-w-0">
-                  <h3 className="mb-1.5 font-display text-lg font-bold text-text transition-colors duration-300 group-hover:text-accent">
-                    {item.title}
-                  </h3>
-                  <p className="text-sm leading-relaxed text-text-secondary">{item.description}</p>
-                </div>
-              </div>
-
-              {/* Hover accent line */}
-              <span
-                aria-hidden="true"
-                className="absolute bottom-0 left-0 h-[2px] w-0 bg-gradient-to-r from-accent to-accent/40 transition-[width] duration-500 ease-out group-hover:w-full"
-              />
-            </motion.li>
+    <section id="about" aria-labelledby="about-heading" className="relative scroll-mt-0 py-24 lg:flex lg:min-h-[125svh] lg:items-start lg:pb-[25svh] lg:pt-[22svh]">
+      <Reveal className="wrap">
+        <div className="lg:ml-[52%]">
+          <Heading id="about-heading" className="type-title text-text">
+            {aboutStatement}
+          </Heading>
+          {aboutParagraphs.map((paragraph) => (
+            <p data-reveal key={paragraph.slice(0, 24)} className="type-lead mt-5 max-w-[34rem] text-text-secondary">
+              {paragraph}
+            </p>
           ))}
-        </motion.ul>
-      </div>
-    </Section>
+          <div data-reveal className="mt-8 flex items-center gap-4 border-t border-border pt-6">
+            <Image
+              src="/Adeel.png"
+              alt={`Portrait of ${identity.name}`}
+              width={1254}
+              height={1254}
+              sizes="72px"
+              className="h-[4.5rem] w-[4.5rem] rounded-2xl object-cover object-top"
+            />
+            <p className="leading-relaxed text-text-secondary">
+              <span className="block font-semibold text-text">{identity.name}</span>
+              {identity.availability}
+            </p>
+          </div>
+        </div>
+      </Reveal>
+    </section>
   );
 }

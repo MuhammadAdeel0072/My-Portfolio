@@ -1,39 +1,44 @@
 import type { Metadata, Viewport } from "next";
-import { Space_Grotesk, Inter, JetBrains_Mono } from "next/font/google";
-import JsonLd from "@/components/JsonLd";
+import { Funnel_Display, Funnel_Sans, Martian_Mono } from "next/font/google";
 import "./globals.css";
 
-const displayFont = Space_Grotesk({
-  variable: "--font-display-src",
+const heading = Funnel_Display({
+  variable: "--font-heading",
   subsets: ["latin"],
   display: "swap",
 });
 
-const bodyFont = Inter({
-  variable: "--font-body",
+const text = Funnel_Sans({
+  variable: "--font-text",
   subsets: ["latin"],
   display: "swap",
 });
 
-const monoFont = JetBrains_Mono({
-  variable: "--font-mono-src",
+// Only for real code and the terminal.
+const code = Martian_Mono({
+  variable: "--font-code",
   subsets: ["latin"],
   display: "swap",
+  preload: false,
 });
+
+const title = "Muhammad Adeel | Full Stack Developer: MERN, Java and Flutter";
+const description =
+  "Portfolio of Muhammad Adeel, a full stack developer building web platforms with React and Node.js, desktop software in Java, and mobile apps with Flutter.";
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://adeelkhan.online'),
   alternates: {
     canonical: 'https://adeelkhan.online/',
   },
-  title: "Muhammad Adeel — Full Stack MERN & Java Developer",
-  description:
-    "Portfolio of Muhammad Adeel, a Software Engineer building modern, scalable, and user-focused applications with the MERN stack and Java.",
+  title,
+  description,
   keywords: [
     "Muhammad Adeel",
     "Full Stack Developer",
     "MERN Stack",
     "Java Developer",
+    "Flutter Developer",
     "React",
     "Next.js",
     "Express.js",
@@ -49,9 +54,8 @@ export const metadata: Metadata = {
   },
   openGraph: {
     url: 'https://adeelkhan.online/',
-    title: "Muhammad Adeel — Full Stack MERN & Java Developer",
-    description:
-      "Building modern, scalable, and user-focused applications. Transforming complex problems into elegant, highly usable software products.",
+    title,
+    description,
     type: "website",
     // public/Adeel.png verified on disk: 1254 x 1254 PNG portrait.
     images: [
@@ -65,17 +69,16 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Muhammad Adeel — Full Stack MERN & Java Developer",
-    description:
-      "Building modern, scalable, and user-focused applications. Transforming complex problems into elegant, highly usable software products.",
+    title,
+    description,
     images: ["/Adeel.png"],
   },
 };
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: dark)", color: "#0b0f15" },
-    { media: "(prefers-color-scheme: light)", color: "#f5f7f9" },
+    { media: "(prefers-color-scheme: dark)", color: "#0a1317" },
+    { media: "(prefers-color-scheme: light)", color: "#e6eeec" },
   ],
   width: "device-width",
   initialScale: 1,
@@ -84,6 +87,8 @@ export const viewport: Viewport = {
 // Applied before paint to prevent theme flash (FOUC)
 const themeInitScript = `
 (function () {
+  // Deep links go straight to their section.
+  if (location.hash) document.documentElement.classList.add('skip-intro');
   try {
     var stored = localStorage.getItem('theme');
     var prefersLight = window.matchMedia('(prefers-color-scheme: light)').matches;
@@ -105,13 +110,15 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" data-scroll-behavior="smooth" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
-        <JsonLd />
+        <noscript>
+          <style>{`.intro{display:none!important}`}</style>
+        </noscript>
       </head>
       <body
-        className={`${displayFont.variable} ${bodyFont.variable} ${monoFont.variable} antialiased bg-background text-text font-sans`}
+        className={`${heading.variable} ${text.variable} ${code.variable} font-sans antialiased`}
       >
         {children}
       </body>

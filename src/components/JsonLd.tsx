@@ -2,7 +2,7 @@ import { allSkills, identity, projects } from '@/content/portfolio';
 
 /**
  * Structured data for the portfolio: a Person, the profile page itself,
- * and an item list of the eight projects.
+ * and an item list of the projects.
  *
  * No URLs are invented here. Project item URLs are their GitHub URLs;
  * live demo URLs are deliberately not included (only two projects have

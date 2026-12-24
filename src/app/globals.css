@@ -4,22 +4,34 @@
 @custom-variant dark (&:is(.dark *));
 
 /* ============================================================
-   DESIGN SYSTEM — Muhammad Adeel Portfolio
-   Dark-first, teal accent, warm gold secondary (used sparingly)
+   DESIGN SYSTEM: "Shades"
+   The avatar's sunglasses give the site its mark and its light.
+   Dark: petrol ink, smoked lenses. Light: morning mist, a linen
+   suit and lighter lenses. Seafoam marks actions and active
+   states. Apricot is the second light, used sparingly.
+
+   TYPE: one scale for the whole site, set by role and not by
+   section. Only the name in the hero uses type-hero.
+     type-hero   33 to 68px   the name
+     type-title  30 to 44px   section headings
+     type-sub    22 to 28px   projects, jobs, chapters
+     type-item   18px         rows, cards, small headings
+     type-lead   17 to 19px   introductions
+     body        16px, small 14px
    ============================================================ */
 
 @theme inline {
-  /* shadcn compatibility tokens */
   --color-background: var(--background);
   --color-foreground: var(--tx);
   --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
   --color-ring: var(--accent);
   --color-primary: var(--accent);
-  --color-primary-foreground: #04211c;
+  --color-primary-foreground: var(--on-accent);
   --color-muted: var(--background-tertiary);
   --color-muted-foreground: var(--tx-muted);
   --color-accent: var(--accent);
-  --color-accent-foreground: #04211c;
+  --color-accent-foreground: var(--on-accent);
   --color-destructive: var(--danger);
   --color-popover: var(--background-secondary);
   --color-popover-foreground: var(--tx);
@@ -29,7 +41,6 @@
   --color-secondary: var(--background-tertiary);
   --color-secondary-foreground: var(--tx);
 
-  /* Portfolio tokens — class names used across all components */
   --color-background-secondary: var(--background-secondary);
   --color-background-tertiary: var(--background-tertiary);
   --color-text: var(--tx);
@@ -37,68 +48,58 @@
   --color-text-muted: var(--tx-muted);
   --color-accent-hover: var(--accent-hover);
   --color-accent-secondary: var(--accent-secondary);
+  --color-on-accent: var(--on-accent);
+  --color-warm: var(--warm);
   --color-success: var(--success);
   --color-danger: var(--danger);
 
-  /* Typography */
-  --font-sans: var(--font-body), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-display: var(--font-display-src), var(--font-body), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-mono-src), ui-monospace, "SF Mono", Menlo, monospace;
-
-  /* Consistent radius scale */
-  --radius-card: 1rem;
-  --radius-btn: 0.75rem;
+  --font-sans: var(--font-text), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-heading), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-code), ui-monospace, Menlo, monospace;
 }
 
-/* ---------- Dark theme (default) ---------- */
+/* ---------- Dark (default) ---------- */
 :root {
-  --background: #0b0f15;
-  --background-secondary: #10161f;
-  --background-tertiary: #18202c;
-  --border: rgb(148 163 184 / 0.14);
-  --border-strong: rgb(148 163 184 / 0.24);
-  --tx: #e7edf3;
-  --tx-secondary: #a6b3c2;
-  --tx-muted: #6d7a89;
-  --accent: #2dd4bf;
-  --accent-hover: #5eead4;
-  --accent-secondary: #e9b872;
-  --success: #4ade80;
-  --danger: #f87171;
-  --glass-bg: rgb(16 22 31 / 0.66);
-  --glass-bg-light: rgb(24 32 44 / 0.42);
-  --grid-line: rgb(148 163 184 / 0.055);
-  --shadow-color: 2px 4px 8px;
-  --glow: rgb(45 212 191 / 0.16);
-
-  /* shadcn leftovers mapped to palette (ui components compile-safe) */
+  color-scheme: dark;
+  --background: #0a1317;
+  --background-secondary: #101d22;
+  --background-tertiary: #192a30;
+  --border: rgb(190 225 220 / 0.14);
+  --border-strong: rgb(190 225 220 / 0.42);
+  --tx: #eaf4f2;
+  --tx-secondary: #b7cac8;
+  --tx-muted: #8fa6a5;
+  --accent: #7ce0c3;
+  --accent-hover: #a6efd9;
+  --accent-secondary: #ffb08a;
+  --on-accent: #06201a;
+  --warm: #ffb08a;
+  --success: #7ce0c3;
+  --danger: #ffa99a;
   --radius: 0.75rem;
+  --shadow-lift: 0 14px 30px -16px rgb(0 0 0 / 0.7);
 }
 
-/* ---------- Light theme ---------- */
+/* ---------- Light ---------- */
 html.light {
-  --background: #f5f7f9;
-  --background-secondary: #ffffff;
-  --background-tertiary: #eaeff3;
-  --border: rgb(15 23 42 / 0.12);
-  --border-strong: rgb(15 23 42 / 0.2);
-  --tx: #101826;
-  --tx-secondary: #43536a;
-  --tx-muted: #6d7d90;
-  --accent: #0d9488;
-  --accent-hover: #0f766e;
-  --accent-secondary: #a16207;
-  --success: #16a34a;
-  --danger: #dc2626;
-  --glass-bg: rgb(255 255 255 / 0.72);
-  --glass-bg-light: rgb(255 255 255 / 0.5);
-  --grid-line: rgb(15 23 42 / 0.05);
-  --glow: rgb(13 148 136 / 0.12);
+  color-scheme: light;
+  --background: #e6eeec;
+  --background-secondary: #f5f9f8;
+  --background-tertiary: #d3dfdc;
+  --border: rgb(12 40 42 / 0.16);
+  --border-strong: rgb(12 40 42 / 0.5);
+  --tx: #0b2226;
+  --tx-secondary: #34504f;
+  --tx-muted: #4d6766;
+  --accent: #0a6453;
+  --accent-hover: #084c40;
+  --accent-secondary: #96431c;
+  --on-accent: #ffffff;
+  --warm: #d9764a;
+  --success: #0a6453;
+  --danger: #b3261e;
+  --shadow-lift: 0 14px 30px -18px rgb(12 40 42 / 0.45);
 }
-
-/* ============================================================
-   BASE
-   ============================================================ */
 
 @layer base {
   * {
@@ -112,199 +113,289 @@ html.light {
 
   body {
     @apply bg-background text-text;
-    font-feature-settings: "ss01" on, "cv05" on;
     text-rendering: optimizeLegibility;
+    overflow-x: clip;
+    transition: background-color 0.6s ease;
   }
 
-  /* Sticky-nav-safe anchor targets: 7rem clears the floating nav
-     (top-4 + ~56px) plus 24px — headings never slide under it. */
   [id] {
-    scroll-margin-top: 7rem;
+    scroll-margin-top: 4rem;
   }
 
-  /* Single section-rhythm token (see Section.tsx): vertical padding is
-     py-16 / sm:py-20 / lg:py-24 everywhere — no ad-hoc 200–300px gaps. */
-  :root {
-    --section-rhythm: clamp(4rem, 9vw, 6rem);
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  button,
+  a {
+    touch-action: manipulation;
+  }
+
+  button:not(:disabled) {
+    cursor: pointer;
   }
 
   ::selection {
-    background: color-mix(in oklab, var(--accent) 30%, transparent);
-    color: var(--tx);
+    background: var(--accent);
+    color: var(--on-accent);
   }
 
-  /* Visible, consistent focus for keyboard users */
   :focus-visible {
     outline: 2px solid var(--accent);
-    outline-offset: 2px;
-    border-radius: 4px;
+    outline-offset: 3px;
   }
 
-  /* Refined scrollbars */
   * {
     scrollbar-width: thin;
-    scrollbar-color: color-mix(in oklab, var(--tx-muted) 40%, transparent) transparent;
-  }
-  *::-webkit-scrollbar {
-    width: 8px;
-    height: 8px;
-  }
-  *::-webkit-scrollbar-thumb {
-    background: color-mix(in oklab, var(--tx-muted) 35%, transparent);
-    border-radius: 999px;
-  }
-  *::-webkit-scrollbar-thumb:hover {
-    background: color-mix(in oklab, var(--tx-muted) 55%, transparent);
-  }
-  *::-webkit-scrollbar-track {
-    background: transparent;
+    scrollbar-color: var(--border-strong) transparent;
   }
 }
 
 /* ============================================================
-   CUSTOM UTILITIES
+   UTILITIES
    ============================================================ */
 
-/* Glass surfaces — blur only, borders stay explicit */
-@utility glass {
-  background: var(--glass-bg);
-  -webkit-backdrop-filter: blur(16px) saturate(1.35);
-  backdrop-filter: blur(16px) saturate(1.35);
+@utility type-hero {
+  font-family: var(--font-display);
+  font-size: clamp(2.0625rem, 1.45rem + 3.4vw, 4.25rem);
+  font-weight: 600;
+  line-height: 1.04;
+  letter-spacing: -0.032em;
 }
 
-@utility glass-light {
-  background: var(--glass-bg-light);
-  -webkit-backdrop-filter: blur(12px) saturate(1.25);
-  backdrop-filter: blur(12px) saturate(1.25);
+@utility type-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.875rem, 1.55rem + 1.35vw, 2.75rem);
+  font-weight: 600;
+  line-height: 1.14;
+  letter-spacing: -0.024em;
 }
 
-/* Standard card treatment */
-@utility glass-card {
-  background: color-mix(in oklab, var(--background-secondary) 82%, transparent);
-  -webkit-backdrop-filter: blur(14px);
-  backdrop-filter: blur(14px);
-  border: 1px solid var(--border);
-  box-shadow:
-    0 1px 2px rgb(2 8 14 / 0.18),
-    0 12px 32px -16px rgb(2 8 14 / 0.35);
-  transition:
-    border-color 0.3s cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 0.3s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+@utility type-sub {
+  font-family: var(--font-display);
+  font-size: clamp(1.375rem, 1.25rem + 0.55vw, 1.75rem);
+  font-weight: 600;
+  line-height: 1.22;
+  letter-spacing: -0.016em;
 }
 
-html.light .glass-card {
-  box-shadow:
-    0 1px 2px rgb(15 23 42 / 0.05),
-    0 12px 32px -18px rgb(15 23 42 / 0.14);
+@utility type-item {
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: -0.006em;
 }
 
-@utility shadow-lift {
-  box-shadow:
-    0 2px 4px rgb(2 8 14 / 0.2),
-    0 20px 44px -18px rgb(2 8 14 / 0.45);
+@utility type-lead {
+  font-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+  line-height: 1.62;
 }
 
-html.light .shadow-lift {
-  box-shadow:
-    0 2px 4px rgb(15 23 42 / 0.06),
-    0 20px 44px -20px rgb(15 23 42 / 0.18);
-}
-
-/* Gradient text */
-@utility text-gradient {
-  background-image: linear-gradient(
-    115deg,
-    var(--accent-hover) 0%,
-    var(--accent) 55%,
-    color-mix(in oklab, var(--accent-secondary) 72%, var(--accent)) 115%
-  );
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
-/* Form fields */
-@utility input-field {
+/* One measure for the navigation, every section and the footer. */
+@utility wrap {
+  margin-inline: auto;
   width: 100%;
-  border-radius: 0.75rem;
-  border: 1px solid var(--border);
-  background: color-mix(in oklab, var(--background-tertiary) 55%, transparent);
-  padding: 0.8rem 1rem;
-  font-size: 0.9375rem;
-  line-height: 1.5;
-  color: var(--tx);
-  transition:
-    border-color 0.2s ease,
-    box-shadow 0.2s ease,
-    background-color 0.2s ease;
+  max-width: 78rem;
+  padding-inline: clamp(1.25rem, 4vw, 3rem);
+}
 
-  &::placeholder {
-    color: var(--tx-muted);
+@utility panel {
+  background: var(--background-secondary);
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+}
+
+@utility panel-hover {
+  transition:
+    border-color 0.25s ease,
+    box-shadow 0.25s ease,
+    transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+
+  @media (hover: hover) {
+    &:hover {
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-lift);
+      transform: translateY(-2px);
+    }
   }
+}
+
+@utility btn {
+  display: inline-flex;
+  min-height: 2.875rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 0.75rem;
+  padding: 0.6rem 1.25rem;
+  font-size: 0.9688rem;
+  font-weight: 600;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease,
+    box-shadow 0.25s ease,
+    transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+
+  @media (hover: hover) {
+    &:hover {
+      transform: translateY(-1px);
+    }
+  }
+
+  &:active {
+    transform: translateY(0) scale(0.985);
+  }
+}
+
+@utility btn-solid {
+  background: var(--accent);
+  color: var(--on-accent);
+
+  &:hover {
+    background: var(--accent-hover);
+    box-shadow: var(--shadow-lift);
+  }
+}
+
+@utility btn-line {
+  border: 1px solid var(--border-strong);
+  color: var(--tx);
+
+  &:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+}
+
+@utility chip {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  gap: 0.5rem;
+  border-radius: 0.625rem;
+  border: 1px solid var(--border);
+  background: var(--background-secondary);
+  padding: 0.4rem 0.85rem;
+  font-weight: 500;
+  color: var(--tx-secondary);
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease,
+    opacity 0.2s ease;
 
   &:hover {
     border-color: var(--border-strong);
+    color: var(--tx);
   }
 
-  &:focus {
-    outline: none;
+  &[aria-pressed="true"] {
     border-color: var(--accent);
-    background: var(--background-secondary);
-    box-shadow: 0 0 0 3px color-mix(in oklab, var(--accent) 20%, transparent);
+    background: var(--accent);
+    color: var(--on-accent);
+  }
+}
+
+@utility link {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+  transition: text-decoration-thickness 0.15s ease;
+
+  &:hover {
+    text-decoration-thickness: 2px;
+  }
+}
+
+@utility input-field {
+  width: 100%;
+  border-radius: 0.75rem;
+  border: 1px solid var(--border-strong);
+  background: var(--background);
+  padding: 0.75rem 0.9rem;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--tx);
+  transition: border-color 0.2s ease;
+
+  &::placeholder {
+    color: var(--tx-muted);
+    opacity: 1;
   }
 
   &:focus-visible {
-    outline: none;
+    border-color: var(--accent);
+    outline: 2px solid var(--accent);
+    outline-offset: 0;
   }
-}
 
-/* Faint blueprint grid */
-@utility bg-grid-faint {
-  background-image:
-    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
-  background-size: 54px 54px;
-}
-
-/* Film-grain noise (tiny inline SVG, GPU cheap) */
-@utility bg-noise {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
-}
-
-/* Typewriter caret */
-@utility animate-caret {
-  animation: caret-blink 1.05s step-end infinite;
-}
-
-@keyframes caret-blink {
-  0%,
-  100% {
-    opacity: 1;
-  }
-  50% {
-    opacity: 0;
-  }
-}
-
-/* Gentle float for the hero portrait */
-@utility animate-float-slow {
-  animation: float-slow 7s ease-in-out infinite;
-}
-
-@keyframes float-slow {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-8px);
+  &[aria-invalid="true"] {
+    border-color: var(--danger);
   }
 }
 
 /* ============================================================
-   REDUCED MOTION — significantly damp all animation
+   MOTION
    ============================================================ */
+
+/* Loading screen. If scripts never run it removes itself. */
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: var(--background);
+  color: var(--tx);
+  --lens: var(--accent);
+  animation: intro-failsafe 0.4s linear 9s forwards;
+}
+
+.intro[data-live] {
+  animation: none;
+}
+
+html.skip-intro .intro,
+.intro[data-done] {
+  display: none;
+}
+
+@keyframes intro-failsafe {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+/* Project rows fill from the side the pointer is on. */
+.row-fill {
+  background: var(--background-tertiary);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (hover: hover) {
+  .group:hover > .row-fill {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+}
+
+.group:focus-visible > .row-fill,
+[aria-expanded="true"] > .row-fill {
+  transform: scaleX(1);
+  transform-origin: left;
+}
 
 @media (prefers-reduced-motion: reduce) {
   html {
@@ -315,34 +406,8 @@ html.light .shadow-lift {
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
-
-  .animate-float-slow,
-  .animate-caret {
-    animation: none !important;
-  }
-}
-
-/* ============================================================
-   DIRECTION B — "The Stack, In Depth" (appended for the redesign)
-   ============================================================ */
-
-/* Contrast: the old dark-theme muted token (#6d7a89) is too dim for
-   secondary text on #0b0f15, so it is bumped here. The light theme keeps
-   its own value. Body copy in the new sections uses --tx-secondary. */
-:root {
-  --tx-muted: #8b98a8;
-}
-
-/* Outlined display type for the oversized mono initials on procedural
-   project visuals — stroke only, so the gradient behind stays visible. */
-@utility text-outline {
-  color: transparent;
-  -webkit-text-stroke: 1.5px rgb(231 237 243 / 0.16);
-}
-
-html.light .text-outline {
-  -webkit-text-stroke: 1.5px rgb(16 24 38 / 0.14);
 }
